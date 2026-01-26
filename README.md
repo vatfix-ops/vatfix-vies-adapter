@@ -3,7 +3,7 @@ SUB-ADAPT-001
 vatfix-vies-adapter
 VIES integration adapter
 
-STATUS: PENDING
+STATUS: REGISTERED
 REGISTRY: https://vatfix.eu
 SNAPSHOT: https://vatfix.eu/REGISTRY_SNAPSHOT.json
 ```
