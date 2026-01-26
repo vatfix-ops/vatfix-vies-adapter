@@ -23,5 +23,16 @@ jobs:
       - name: Enforce contract-only
         run: |
           set -euo pipefail
-          test -z "$(ls -A | grep -vE 'README.md|CONTRACT.md|.github')" || { echo "FAIL: Code exists in adapter"; exit 1; }
+          test -z "$(ls -A | grep -vE 'README.md|CONTRACT.md|IMPLEMENTATION.md|IMPLEMENTATION_CHECKLIST.md|.github')" || { echo "FAIL: Code exists in adapter"; exit 1; }
           echo "PASS: Contract-only enforced"
+  implementation-gate:
+    runs-on: ubuntu-latest
+    if: hashFiles('IMPLEMENTATION.md') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate implementation requirements
+        run: |
+          set -euo pipefail
+          test -f IMPLEMENTATION.md
+          grep -q "." IMPLEMENTATION.md || { echo "FAIL: IMPLEMENTATION.md must be non-empty if present"; exit 1; }
+          echo "PASS: Implementation gate satisfied"
