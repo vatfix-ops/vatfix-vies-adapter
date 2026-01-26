@@ -1,0 +1,27 @@
+name: Identity
+
+on:
+  push:
+    paths:
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: vatfix/REGISTRY/.github/workflows/identity-check.yml@main
+    with:
+      expected_id: SUB-ADAPT-001
+  guardrail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce contract-only
+        run: |
+          set -euo pipefail
+          test -z "$(ls -A | grep -vE 'README.md|CONTRACT.md|.github')" || { echo "FAIL: Code exists in adapter"; exit 1; }
+          echo "PASS: Contract-only enforced"
